@@ -184,14 +184,15 @@ const ProductList = () => {
                                 <td>{element.product_name}</td>
                                 <td>{element._id}</td>
                                 <td>{element.price}</td>
-                                <td className='addproductcss'><img src={element.image} alt={element.category} /></td>
+                                <td className='addproductcss'>
+                                    <img src={element.image} alt={element.category} style={{ height: '100px' }} /></td>
 
-                              
+
                                 <td>
-                                    
-                                    <FaRegTrashAlt onClick={() => DeleteProduct(element._id)} />
 
-                                    <MdEdit title='EDIT' />
+                                    <FaRegTrashAlt color='red' onClick={() => DeleteProduct(element._id)} />
+
+                                    {/* <MdEdit title='EDIT' /> */}
 
                                     {
                                         element.status && element.status == 'Y' ? (<IoToggleOutline onClick={() => UpdateStatus(element._id)} />

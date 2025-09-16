@@ -2,7 +2,9 @@ import React, { useContext, useEffect, useState } from 'react'
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import CheckoutForm from './CheckoutForm';
+import { Bounce, toast } from "react-toastify";
 import { AuthContext } from './store/auth';
+import { useNavigate } from 'react-router-dom';
 const stripePromise = loadStripe('pk_test_51Q51C9FGVuv3Ll7roCHsG794MGe0udnsyprzkY422XEfyaLl8dcqnoBl7klUt88r4BcxmGp5vrmQVVsFD021uf6r00wqnsTlo0');
 
 export default function Payment({ totalPrice, setNextPage, totalQuantity }) {
@@ -24,7 +26,9 @@ export default function Payment({ totalPrice, setNextPage, totalQuantity }) {
       .then((response) => response.json())
       .then((data) => {
         setClientSecret(data.clientSecret);
+        
       });
+      
   }
 
   const options = {

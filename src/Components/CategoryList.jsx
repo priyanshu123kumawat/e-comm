@@ -267,7 +267,7 @@ const CategoryList = () => {
             <th> Name</th>
             <th>Image</th>
             <th>Status</th>
-            <th>Feature</th>
+            {/* <th>Feature</th> */}
             <th>Action</th>
 
 
@@ -281,7 +281,7 @@ const CategoryList = () => {
                 <td>{element.category}</td>
                 <td className='addproductcss'><img src={element.image} alt={element.category} /></td>
                 <td>{element.status}</td>
-                <td>
+                {/* <td>
                   {
                     element.isFeature && element.isFeature == 'Y' ? (<IoIosEye style={{marginLeft:"10px"}} onClick={() => UpdateFeature(element._id)} />
                     ) :
@@ -289,14 +289,14 @@ const CategoryList = () => {
                       (<IoIosEyeOff onClick={() => UpdateFeature(element._id)} />)
                   }
 
-                </td>
+                </td> */}
                 <td>
                   <FaRegTrashAlt style={{color:"red"}} onClick={() => deleteCategory(element._id)} />
 
 
 
                   <Link to={`/edit-category/${element._id}`}>
-                    <MdEdit style={{ color: "black", marginLeft: "10px" }} />
+                    {/* <MdEdit  style={{ color: "black", marginLeft: "10px" }} /> */}
                   </Link>
                 </td>
               </tr>

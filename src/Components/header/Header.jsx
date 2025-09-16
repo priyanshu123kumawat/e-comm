@@ -4,7 +4,7 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Badge, Button, Dropdown } from 'react-bootstrap';
 import { IoCartSharp } from "react-icons/io5";
 import { AuthContext } from "../store/auth";
-import { toast,Bounce } from 'react-toastify';
+import { toast, Bounce } from 'react-toastify';
 
 
 
@@ -16,7 +16,7 @@ const Header = () => {
     const [search, setSearch] = useState("");
     const [show, setShow] = useState(false);
 
-    const userToken = localStorage.getItem('token');
+    const userToken = localStorage.getItem('token');    
     const firstName = localStorage.getItem('firstName');
     const navigate = useNavigate();
 
@@ -89,12 +89,12 @@ const Header = () => {
                             <li><Link to="/about-us">About</Link></li>
                             <li><Link to="/product">Product</Link></li>
                             <li><Link to="/contact-us">Contact-us</Link></li>
-                            <li><Link to="/support">Support</Link></li>
+                            {/* <li><Link to="/support">Support</Link></li> */}
                             {/* <li><Link to="/add-cart"> <IoCartSharp  style={{ width: "40px", height: "30px", marginTop: "5px" }} />
                             <Badge className='relational_absolutnal'>{cartItemCounts}</Badge>     </Link></li> */}
 
                             <li><Button className='relational' onClick={(user) => navigate(`/add-cart`)}>
-                            <IoCartSharp className='cart_icon' /><Badge className='relational_absolutnal'>{cartItemCounts}</Badge>Cart</Button></li>
+                                <IoCartSharp className='cart_icon' /><Badge className='relational_absolutnal'>{cartItemCounts}</Badge>Cart</Button></li>
 
 
 
@@ -107,31 +107,29 @@ const Header = () => {
 
 
                                 ) : (
-                                   
-                                         <Dropdown> 
-                                            <Dropdown.Toggle variant="success" id="dropdown-basic">
-                                                {firstName}
-                                            </Dropdown.Toggle>
 
-                                            <Dropdown.Menu>
-                                                <Dropdown.Item disabled>{firstName}</Dropdown.Item>
-                                                <Dropdown.Item><center><li className="logout"><Link onClick={handleLogout} >Logout</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/add-product">Add product</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/product-list">Product list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/add-category">Add category</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/category-list">Category list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/slider">Add slider</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/slider-list">Slider list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/add-subcategory">Add subcategory</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/subcategory-list">Sub category list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/add-gallery">Add Gallery</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/gallery-list"> Gallery list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/add-blog">Add Blog</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/blog-list">Blog list</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/my-add-product">My Add product</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/my-add-product-list">Myproduct list</Link></li></center></Dropdown.Item>
-                                           
+                                    <Dropdown>
+                                        <Dropdown.Toggle variant="success" id="dropdown-basic">
+                                            {firstName}
+                                        </Dropdown.Toggle>
 
+                                        <Dropdown.Menu>
+                                            <Dropdown.Item disabled>{firstName}</Dropdown.Item>
+                                            <Dropdown.Item><center><li className="logout"><Link onClick={handleLogout} >Logout</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/add-product">Add product</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/product-list">Product list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/add-category">Add category</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/category-list">Category list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/slider">Add slider</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/slider-list">Slider list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/add-subcategory">Add subcategory</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/subcategory-list">Sub category list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/add-gallery">Add Gallery</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/gallery-list"> Gallery list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/add-blog">Add Blog</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/blog-list">Blog list</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/my-add-product">My Add product</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/my-add-product-list">Myproduct list</Link></li></center></Dropdown.Item>
 
 
 
@@ -140,17 +138,19 @@ const Header = () => {
 
 
 
-                                                <Dropdown.Item><center><li><Link to="/adduser">Add user</Link></li></center></Dropdown.Item>
-                                                <Dropdown.Item><center><li><Link to="/userlist">User list</Link></li></center></Dropdown.Item>
+
+
+                                            <Dropdown.Item><center><li><Link to="/adduser">Add user</Link></li></center></Dropdown.Item>
+                                            <Dropdown.Item><center><li><Link to="/userlist">User list</Link></li></center></Dropdown.Item>
 
 
 
 
 
 
-                                            </Dropdown.Menu>
-                                        </Dropdown> 
-                                    
+                                        </Dropdown.Menu>
+                                    </Dropdown>
+
                                 )
                             }
                         </ul>
