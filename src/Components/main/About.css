@@ -1,4 +1,4 @@
-.aboutHelpBox {
+.aboutHelpBox{
     background-color: rgb(37, 37, 37);
 }
 
@@ -34,25 +34,25 @@
     background: linear-gradient(45deg, rgb(0, 0, 0), transparent);
 }
 
-.aboutImage {
+.aboutImage{
     width: 45%;
     height: 450px;
     text-align: center;
-    background-image: url('/images/What_is_an_E-commerce_business_processed_processed.jpg');
+    background-color: black;
     background-size: cover;
 }
 
-.aboutHP {
+.aboutHP{
     width: 45%;
     color: white;
 }
 
-.aboutUs h1 {
+.aboutUs h1{
     font-size: 2rem;
     margin-bottom: 1rem;
 }
 
-.aboutUs p {
+.aboutUs p{
     font-size: 1.2rem;
     margin-bottom: 2rem;
 }
